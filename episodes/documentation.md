@@ -203,6 +203,39 @@ Answers will vary. Check your README against these questions:
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+::::::::::::::::::::::::::::::::::::: challenge
+
+## Document a key for a dataset that is refreshed
+
+The City of Toronto publishes a bicycle parking inventory. Open the
+[worked comparison of two dated exports](https://spreadsheettoapp.ai/case-studies/toronto-bike-parking-status#verify-asset-id-joins).
+The November 28 and December 4, 2026 copies each contain 17,137 records, and both
+`_id` and `ID` are unique within each copy.
+
+1. Look at row number `1` in both snapshots. Does it refer to the same rack?
+2. Compare the full results for the export row number (`_id`) and the city asset
+   identifier (`ID`). How many matched pairs refer to different assets?
+3. Write a sentence for the codebook that tells another researcher which field to
+   use to match these snapshots.
+
+:::::::::::::::: solution
+
+1. Row `1` refers to `BP-11699` in the earlier export and `BP-12883` in the later one.
+2. Both joins match 17,137 keys. The row-number join pairs 16,944 records with a
+   different asset. The city asset ID join has no mismatched pairs in these snapshots.
+3. Example codebook entry: **`ID` (text)** identifies a bicycle parking asset in
+   the city inventory. Use it to match these two archived exports. **`_id` (integer)**
+   is a row identifier assigned to each export and can refer to different assets
+   after a refresh.
+
+Source: City of Toronto, [Bicycle Parking](https://open.toronto.ca/dataset/street-furniture-bicycle-parking/),
+Open Government Licence – Toronto. The worked comparison links the dated extracts
+and the script used to check them.
+
+:::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::: keypoints
 
 - Documentation is the human-readable explanation that lets others use data correctly
